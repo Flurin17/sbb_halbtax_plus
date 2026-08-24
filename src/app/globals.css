@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-rail: var(--rail);
+  --color-rail-soft: var(--rail-soft);
+  --color-bonus: var(--bonus);
+  --color-bonus-soft: var(--bonus-soft);
+  --color-paper: var(--paper);
+  --color-board: var(--board);
+  --color-board-fg: var(--board-fg);
+  --color-board-rule: var(--board-rule);
+  --color-board-muted: var(--board-muted);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 5px;
+  --radius-3xl: 6px;
+  --radius-4xl: 8px;
+}
+
+/* Fahrplan-Papier — the pale stock a graphic timetable is printed on. */
+:root {
+  --background: #e9ebe6;
+  --paper: #f4f5f1;
+  --foreground: #14181c;
+  --card: #f4f5f1;
+  --card-foreground: #14181c;
+  --popover: #f7f8f5;
+  --popover-foreground: #14181c;
+  --primary: #14181c;
+  --primary-foreground: #f4f5f1;
+  --secondary: #dee1da;
+  --secondary-foreground: #14181c;
+  --muted: #dee1da;
+  --muted-foreground: #5e6660;
+  --accent: #dbdfd7;
+  --accent-foreground: #14181c;
+  --destructive: #c40227;
+  --border: #c7ccc3;
+  --input: #c1c7bc;
+  --ring: #1b5e8c;
+
+  --signal: #d1032a;
+  --signal-soft: #f0c4cd;
+  --rail: #1b5e8c;
+  --rail-soft: #a9c2d2;
+  --bonus: #8a6a12;
+  --bonus-soft: #d8cca4;
+
+  --radius: 3px;
+
+  /* Die Anzeigetafel — der eine dunkle Block auf hellem Papier. */
+  --board: #101418;
+  --board-fg: #eceee8;
+  --board-rule: #333c43;
+  --board-muted: #8c958d;
+}
+
+/* Anzeigetafel — the platform display after dark. */
+.dark {
+  --background: #0e1216;
+  --paper: #151a1f;
+  --foreground: #e7eae4;
+  --card: #151a1f;
+  --card-foreground: #e7eae4;
+  --popover: #191f25;
+  --popover-foreground: #e7eae4;
+  --primary: #e7eae4;
+  --primary-foreground: #0e1216;
+  --secondary: #1d242a;
+  --secondary-foreground: #e7eae4;
+  --muted: #1d242a;
+  --muted-foreground: #949d96;
+  --accent: #222a31;
+  --accent-foreground: #e7eae4;
+  --destructive: #ff4a5f;
+  --border: #2a3239;
+  --input: #333c44;
+  --ring: #74b6e4;
+
+  --signal: #ff4256;
+  --signal-soft: #4a1d25;
+  --rail: #74b6e4;
+  --rail-soft: #2e4757;
+  --bonus: #e0b44c;
+  --bonus-soft: #453a1e;
+
+  --board: #070a0d;
+  --board-fg: #eceee8;
+  --board-rule: #293138;
+  --board-muted: #838c84;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  /* Der Bildfahrplan wird auf der Tafel gezeichnet, nicht auf dem Papier. */
+  .board {
+    background-color: var(--board);
+    color: var(--board-fg);
+    --chart-fg: var(--board-fg);
+    --chart-muted: var(--board-muted);
+    --chart-grid: var(--board-rule);
+    --chart-signal: #ff3d55;
+    --chart-rail: #6fb3e0;
+    --chart-bonus: #e3b854;
+  }
+
+  /* Signage type: expanded grotesque, the way a station board is set. */
+  .type-board {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 118;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+  }
+  .type-board-black {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 112;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  /* Timetable margin notes: small, spaced, unmistakably a label. */
+  .type-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.1;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .type-figure {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
